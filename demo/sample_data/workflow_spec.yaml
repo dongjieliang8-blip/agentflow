@@ -1,0 +1,69 @@
+# AgentFlow 示例工作流规格
+# Sample Workflow Specification for AgentFlow
+
+name: "智能客服工作流"
+description: "基于多 Agent 协作的智能客服处理流水线，自动处理用户咨询、分类、路由和回复"
+
+agents:
+  - id: "intent_classifier"
+    name: "意图分类 Agent"
+    role: "分析用户输入，识别咨询意图和情绪状态"
+    capabilities:
+      - "文本语义分析"
+      - "意图识别"
+      - "情绪检测"
+      - "多语言支持"
+    priority: "critical"
+
+  - id: "knowledge_retriever"
+    name: "知识检索 Agent"
+    role: "根据分类结果从知识库中检索相关信息"
+    capabilities:
+      - "向量检索"
+      - "关键词匹配"
+      - "知识图谱查询"
+      - "结果排序"
+    priority: "high"
+
+  - id: "response_generator"
+    name: "回复生成 Agent"
+    role: "基于检索结果生成个性化回复内容"
+    capabilities:
+      - "自然语言生成"
+      - "个性化定制"
+      - "多格式输出"
+      - "语气调节"
+    priority: "high"
+
+  - id: "quality_checker"
+    name: "质量审核 Agent"
+    role: "审核回复质量，确保准确性和合规性"
+    capabilities:
+      - "事实核查"
+      - "合规检测"
+      - "敏感信息过滤"
+      - "质量评分"
+    priority: "medium"
+
+execution:
+  mode: "sequential"
+  timeout_seconds: 600
+  retry_policy:
+    max_retries: 2
+    backoff_seconds: 2.0
+
+input:
+  format: "json"
+  schema:
+    user_id: "string"
+    message: "string"
+    session_id: "string"
+    channel: "string"
+
+output:
+  format: "json"
+  schema:
+    reply: "string"
+    confidence: "float"
+    category: "string"
+    metadata: "object"
